@@ -1,54 +1,834 @@
-const $=q=>document.querySelector(q), dialogBox=$('dialog')
-const paths={right:'M4 12h16m-7-7 7 7-7 7',left:'M20 12H4m7-7-7 7 7 7',plus:'M4 12h16M12 4v16',close:'M6 6l12 12M6 18 18 6',zoom:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',cap:'M1 9l11-5 11 5-11 5zM6 12v5q6 5 12 0v-5M22 10v7',tick:'M4 12l6 6L21 6',gem:'M2 8l5-5h10l5 5-10 13zM2 8h20M9 3 7 8l5 13 5-13-2-5',cube:'M12 1 22 7v11l-10 5L2 18V7zM2 7l10 6 10-6M12 13v10',drop:'M12 2Q5 11 5 15a7 7 0 0 0 14 0Q19 11 12 2ZM8 15q0 3 3 4'}
-function icon(key){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[key]+'"/></svg>'}
-document.querySelectorAll('i').forEach(i=>i.outerHTML=icon(i.dataset.icon))
-const data=[
-['Изумруд','Берилл','7,5–8','Зелёный','Зелёная разновидность берилла. Насыщенный цвет ему придают примеси хрома или ванадия.','Be₃Al₂Si₆O₁₈','Гексагональная','2,72','Кольца из шести кремниево-кислородных тетраэдров образуют каналы в кристалле. Хром или ванадий могут замещать алюминий.','Ступенчатая огранка подчёркивает глубину цвета. Срезанные углы снижают риск сколов.','Скопления трещинок, минералов и полостей с жидкостью называют «садом» изумруда. Из-за трещин камень чувствителен к ударам.','Бериллий и хром редко встречаются вместе. Их могут свести горячие растворы, проходящие через разные породы.','Изумруды растят в горячем водном растворе под давлением или в расплаве-растворителе.',62,26,39,55,58,76],
-['Алмаз','Алмаз','10','Бесцветный','Кристалл углерода с рекордной твёрдостью. После бриллиантовой огранки его называют бриллиантом.','C','Кубическая','3,52','Каждый атом углерода связан с четырьмя соседями. Прочная трёхмерная сеть сопротивляется царапинам, но при ударе алмаз может расколоться.','Круглая бриллиантовая огранка возвращает много света к наблюдателю. Разложение света на цвета даёт радужные вспышки.','Возможны кристаллики других минералов и мелкие трещины. Даже очень чистый алмаз может иметь природное происхождение.','Большинство алмазов растёт глубоко в мантии. Вулканические породы выносят их к поверхности.','Метод HPHT использует высокие давление и температуру. При CVD углерод осаждается на затравку из газа.',62,26,34,52,61,71],
-['Рубин','Корунд','9','Красный','Красная разновидность корунда. Ионы хрома окрашивают кристалл и могут вызывать красное свечение.','Al₂O₃','Тригональная','4,00','Ионы алюминия занимают часть промежутков между ионами кислорода. Хром замещает часть алюминия. В окружении корунда он даёт красный цвет, а в берилле может давать зелёный.','Овальные грани помогают сохранить массу исходного кристалла и распределить цвет.','Тонкие иголочки рутила образуют «шёлк». В камне с округлой полированной поверхностью они могут создать световую звезду.','Корунд с хромом может расти при изменении известняков под действием тепла и давления.','В методе Вернейля порошок оксида алюминия с добавкой хрома плавится в пламени и кристаллизуется по каплям.',68,28,39,51,53,74],
-['Сапфир','Корунд','9','Синий','Синий сапфир состоит из того же минерала, что и рубин. Его цвет связан с железом и титаном.','Al₂O₃','Тригональная','4,00','В решётке корунда между ионами железа и титана возможен перенос электрона при поглощении света. Так возникает синий оттенок. Бывают и другие цвета сапфира.','Огранка «кушон» сочетает широкие грани и скруглённые углы. Ориентацию выбирают с учётом изменения цвета при повороте кристалла.','Внутри возможны полосы разной насыщенности и иглы рутила. При нагреве часть игл может раствориться.','Кристаллы образуются в магматических и метаморфических породах. После разрушения пород сапфиры накапливаются в речных отложениях.','Сапфир можно вырастить, медленно вытягивая затравку из расплава оксида алюминия с нужными добавками.',56,27,32,54,65,69],
-['Аметист','Кварц','7','Фиолетовый','Фиолетовая разновидность кварца. Цвет возникает при участии железа и природного облучения.','SiO₂','Тригональная','2,65','Тетраэдры из кремния и кислорода соединены вершинами. Облучение меняет состояние дефектов с участием железа, и кристалл поглощает часть видимого света.','Грушевидный контур сочетает округлую и заострённую части. При закрепке особенно важно защитить кончик.','В аметисте можно встретить угловатые зоны роста разной окраски и полости с жидкостью.','Кварц растёт из растворов в пустотах пород, иногда образуя стенки крупных жеод.','Для синтеза используют горячий водный раствор и затравку кварца. Облучение помогает создать центры окраски.',68,27,44,48,35,73],
-['Цитрин','Кварц','7','Золотистый','Жёлтая или оранжевая разновидность кварца. Многие цитрины на рынке получают нагревом аметиста.','SiO₂','Тригональная','2,65','Каркас из кремния и кислорода такой же, как у аметиста. Различия в центрах окраски, в том числе связанных с железом, меняют поглощение света.','Овальная огранка позволяет свету многократно отражаться внутри кварца. На видимый оттенок влияет и глубина камня.','Встречаются полости с жидкостью и зоны неоднородной окраски. О насыщенности цвета нельзя судить как о доказательстве нагрева.','Природный жёлтый кварц встречается в жилах и пегматитах. Его окраска может формироваться под действием геологического тепла.','Кварц можно вырастить гидротермально. Нагрев природного аметиста даёт обработанный камень природного происхождения, а не синтетический кварц.',65,28,37,51,54,73]]
-let idx=0,g
-const pic=i=>'<img alt="'+data[i][0]+'" src="'+i+'.webp">'
-$('#cards').innerHTML=data.map((d,i)=>'<button class="card" onclick="show('+i+');if(innerWidth<=850)window.scrollTo(0,0)">'+pic(i)+d[0]+'<span>'+icon('tick')+'</span></button>').join('')
-const topics=['Огранка','Включения','Структура']
-function show(i){
-idx=i;g=data[i];$('h1').textContent=g[0];$('#desc').textContent=g[4];$('#stone').src=i+'.webp';$('#stone').alt=g[0]
-$('.stats').innerHTML=['Минерал','Твёрдость по Моосу','Цвет'].map((v,k)=>'<div class="stat">'+icon(['cube','gem','drop'][k])+'<small>'+v+'</small>'+g[k+1]+'</div>').join('')
-document.querySelectorAll('.card').forEach((b,k)=>{b.classList.toggle('active',k===i);b.setAttribute('aria-pressed',k===i)})
-document.querySelectorAll('.spot').forEach(b=>b.remove())
-topics.forEach((v,k)=>$('.stage').insertAdjacentHTML('beforeend','<button class="spot" style="left:calc('+g[13+k*2]+'% - 16px);top:calc('+g[14+k*2]+'% - 16px)" title="'+v+'" aria-label="'+v+'" onclick="study('+k+')">'+icon('plus')+'</button>'))
+import { $, button as btn, icon, thumb, sphere, elements } from './ui.js'
+import { data, experiments, indices } from './data.js'
+import { lattice, dopants, host, elementsFor, nominal, distance, coordination } from './lattice.js'
+import { clamp, drawLattice, setup } from './render.js'
+import { drawCut, drawSpectrum } from './optics.js'
+import { dialogAction, openDialog } from './learn.js'
+import { startChange, drawExperiment, changeTitle, changePanel, changeDock } from './experiments.js'
+import { drawGrowth, growthPanel, growthDock } from './growth.js'
+const scene = $('#scene'),
+  stage = $('#stage'),
+  tools = $('#tools')
+const v = { id: 0, mode: 'lattice', page: 'lab', spin: false, growth: 0, playing: false }
+const order = [0, 2, 3, 1, 4, 5]
+const isMobile = () => window.innerWidth <= 900
+const autoplay = () => !matchMedia('(prefers-reduced-motion: reduce)').matches
+const action = (val, name, title, active) => btn(val, name, title, 'dockbtn' + (active ? ' active' : ''))
+const tab = (val, name, title, active) => btn(val, name, title, active ? 'active' : '')
+const hasColor = () =>
+  v.model.atoms.some(
+    (a) =>
+      a.el === dopants[v.id][0] &&
+      (v.id !== 3 || v.model.atoms.some((b) => b.el === 'Ti' && distance(a, b) < 3.15)),
+  )
+const dirty = () => v.model.atoms.some((a, j) => a.el !== v.initial[j])
+function viewDefault() {
+  Object.assign(v, {
+    pitch: v.mode === 'cut' ? 1.23 : 0.37,
+    yaw: v.mode === 'cut' ? 0.42 : 0.66,
+    zoom: 1,
+    orth: false,
+    depth: 1,
+    spread: 1,
+    frame: true,
+    cell: false,
+    bonds: true,
+    labels: false,
+    scaleBar: false,
+    size: 1,
+    over: -1,
+    focus: '',
+    spin: false,
+    pop: '',
+    projection: 'free',
+    hidden: new Set(),
+  })
 }
-show(0)
-function modal(title,html){
-$('article').innerHTML='<h2 id="title">'+title+'</h2>'+html
-if(!dialogBox.open)dialogBox.showModal()
-dialogBox.scrollTop=0
+function choose(i) {
+  const model = lattice(i)
+  if (i !== 1) model.impuritySites.forEach((a, j) => (a.el = dopants[i][j]))
+  Object.assign(v, {
+    id: i,
+    model,
+    initial: model.atoms.map((a) => a.el),
+    history: [],
+    selected: -1,
+    editing: false,
+    since: performance.now(),
+    wavelength: 535,
+    thickness: 1,
+    playing: false,
+    growth: 0,
+    finish: 1,
+  })
+  viewDefault()
+  if (v.page === 'changes') {
+    startChange(v)
+    v.demo.playing = autoplay()
+  }
+  if (v.page === 'growth') v.playing = autoplay()
+  render()
 }
-dialogBox.onclick=e=>{if(e.target===dialogBox && !dialogBox.matches(':hover'))dialogBox.close()}
-function zoom(){modal(g[0],'<img class="detail" src="'+idx+'.webp" alt="'+g[0]+'"><small>Учебная иллюстрация. По изображению нельзя установить происхождение.</small>')}
-function study(k=2){
-modal(g[0],'<div class="tabs">'+topics.map((v,j)=>'<button class="'+(k===j?'chosen':'')+'" onclick="study('+j+')">'+v+'</button>').join('')+'</div><img class="mini" src="'+idx+'.webp" alt=""><h3>'+[g[1]+' после огранки','Что бывает внутри',g[1]+' · '+g[5]][k]+'</h3><p>'+g[[9,10,8][k]]+'</p><p>Система кристалла — '+g[6].toLowerCase()+'. Плотность около '+g[7]+' г/см³. Твёрдость '+g[2]+' по Моосу показывает устойчивость к царапинам. Она не гарантирует стойкость к ударам.</p><button class="pill solid" onclick="originInfo()">Как растёт кристалл '+icon('right')+'</button>')
+function controls() {
+  $('nav').innerHTML = [
+    ['lab', 'atom', '3D-лаборатория'],
+    ['changes', 'flask', 'Опыты'],
+    ['growth', 'grow', 'Рост кристаллов'],
+    ['compare', 'compare', 'Сравнение'],
+    ['quiz', 'quiz', 'Тест'],
+  ]
+    .map(([id, name, t]) => tab(id, name, t, v.page === id))
+    .join('')
+  $('#collection').innerHTML = order
+    .map(
+      (i) =>
+        '<button class="stone ' +
+        (i === v.id ? 'active' : '') +
+        '" data-action="select:' +
+        i +
+        '" aria-pressed="' +
+        (i === v.id) +
+        '">' +
+        thumb(i) +
+        '<span><strong>' +
+        data[i][0] +
+        '</strong><small>' +
+        data[i][1] +
+        '</small></span></button>',
+    )
+    .join('')
+  const d = data[v.id]
+  const output = v.page === 'lab' ? (hasColor() ? (v.id === 1 ? 'Жёлтый алмаз' : d[0]) : nominal[v.id]) : d[0]
+  $('#heading').innerHTML = '<h1>' + output + '</h1><p><b>' + d[5] + '</b><i></i>' + d[6] + ' система</p>'
+  const grow = v.page === 'growth' || v.page === 'changes'
+  if (v.page === 'changes') $('#heading').innerHTML = changeTitle(v)
+  $('#modes').innerHTML = grow
+    ? ''
+    : [
+        ['lattice', 'atom', 'Решётка'],
+        ['cut', 'cut', 'Огранка'],
+        ['light', 'light', 'Свет'],
+      ]
+        .map(([id, name, t]) => tab('mode:' + id, name, t, v.mode === id))
+        .join('')
+  $('#modes').hidden = grow
+  $('#jewel').style.display = v.page === 'changes' || (!grow && v.mode === 'cut') ? 'block' : 'none'
+  stage.className = grow ? 'growth' : v.mode
+  const ex = $('main').classList.contains('expanded')
+  $('.top button').innerHTML = icon(ex ? 'shrink' : 'expand')
+  $('.top button').title = ex ? 'Свернуть' : 'Развернуть модель'
+  $('.top button').setAttribute('aria-label', $('.top button').title)
 }
-function select(i,fn){return '<select aria-label="Камень" onchange="'+fn+'">'+data.map((d,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+d[0]+'</option>').join('')+'</select>'}
-function originInfo(i=idx){
-let d=data[i]
-modal('Происхождение камня',select(i,'originInfo(+this.value)')+'<p>У природного и выращенного аналога одна и та же основная формула ('+d[5]+') и одинаковый тип кристаллической решётки. Разница в условиях роста и следах, которые они оставляют.</p><h3>В природе</h3><p>'+d[11]+'</p><h3>В лаборатории</h3><p>'+d[12]+' Человек управляет условиями роста. Синтетический камень тоже может содержать включения.</p><h3>Как установить происхождение?</h3><p>Цвета и блеска недостаточно. Геммологи изучают зоны роста, включения и спектры, иногда свечение в ультрафиолете. Для конкретного камня запросите заключение независимой геммологической лаборатории с указанием происхождения и обработок.</p><h3>А если это имитация?</h3><p>Имитация лишь похожа внешне. Например, фианит имитирует алмаз, но состоит из диоксида циркония. Обработка уже выросшего камня, например нагрев, сама по себе не меняет его происхождения.</p><a href="https://www.gia.edu/gem-synthetic" target="_blank" rel="noopener">Подробнее о синтезе на сайте GIA ↗</a>')
+function popover() {
+  const cb = (id, t) =>
+    '<label><input type="checkbox" data-opt="' + id + '" ' + (v[id] ? 'checked' : '') + '>' + t + '</label>'
+  const range = (id, lo, hi, label) =>
+    '<label>' +
+    label +
+    '<input type="range" min="' +
+    lo +
+    '" max="' +
+    hi +
+    '" step="0.01" data-opt="' +
+    id +
+    '" value="' +
+    v[id] +
+    '"></label>'
+  if (!v.pop) return ''
+  return (
+    '<div class="pop"><div class="row"><h3>' +
+    { proj: 'Проекции', layers: 'Слои решётки', look: 'Отображение' }[v.pop] +
+    '</h3>' +
+    btn('dismiss', 'close', '', '', 'Закрыть настройки') +
+    '</div>' +
+    (v.pop === 'proj'
+      ? '<div class="seg">' +
+        ['3D', 'Сверху', 'Спереди', 'Сбоку']
+          .map((t, j) => tab('view:' + j, null, t, v.projection === String(j)))
+          .join('') +
+        '</div><div class="row">' +
+        (v.mode === 'lattice'
+          ? cb('orth', 'Без перспективы') + cb('scaleBar', 'Масштаб')
+          : '<small>Ортографическая проекция</small>') +
+        '</div>'
+      : v.pop === 'layers'
+        ? range('depth', 0, 1, 'Высота среза') +
+          range('spread', 1, 2, 'Разнести слои') +
+          '<small>Срез идёт снизу вверх вдоль оси Z. Разнесение слоёв меняет только изображение.</small>'
+        : range('size', 0.48, 1.35, 'Радиус атомов') +
+          '<div class="row">' +
+          cb('bonds', 'Связи') +
+          cb('labels', 'Символы') +
+          cb('frame', 'Контур') +
+          '</div>' +
+          cb('cell', 'Показать размеры ячейки') +
+          (v.cell
+            ? '<small>Контур ячейки в центре модели. Положение начала координат условно.</small>'
+            : '')) +
+    '</div>'
+  )
 }
-function compare(a=idx,b=(a+1)%6){
-modal('Сравнение камней','<table><tr><td></td><td>'+pic(a)+select(a,'compare(+this.value,'+b+')')+'</td><td>'+pic(b)+select(b,'compare('+a+',+this.value)')+'</td></tr>'+['Минерал','По Моосу','Цвет','Формула','Система','Г/см³ ≈'].map((v,j)=>{let k=[1,2,3,5,6,7][j];return '<tr><td>'+v+'</td><td>'+data[a][k]+'</td><td>'+data[b][k]+'</td></tr>'}).join('')+'</table><p>'+(a===b?'Выберите другой камень для сравнения.':data[a][1]===data[b][1]?'Это разновидности одного минерала. Их различают по окраске.':'У этих камней разные кристаллические структуры. Шкала Мооса показывает, какой минерал может поцарапать другой. Разница в один балл не означает одинаковую разницу в абсолютной твёрдости.')+'</p>')
+function dock() {
+  if (v.page === 'changes') {
+    $('#dock').innerHTML = changeDock(v)
+    $('#floating').innerHTML = ''
+    return
+  }
+  const grow = v.page === 'growth',
+    light = v.mode === 'light'
+  const inModel = !grow && !light
+  $('#dock').innerHTML = grow
+    ? growthDock(v)
+    : light
+      ? ''
+      : action('spin', v.spin ? 'pause' : 'rotate', v.spin ? 'Пауза' : 'Вращать', v.spin) +
+        action('proj', 'cube', 'Проекции', v.pop === 'proj') +
+        (v.mode === 'lattice'
+          ? action('layers', 'layer', 'Слои', v.pop === 'layers') +
+            btn('look', 'eye', '', 'dockbtn' + (v.pop === 'look' ? ' active' : ''), 'Отображение')
+          : action('finish', 'cut', v.finish ? 'Кристалл' : 'Огранить', false))
+  $('#floating').innerHTML = !inModel
+    ? ''
+    : '<div class="zoom">' +
+      btn('in', 'plus', '', '', 'Приблизить') +
+      btn('out', 'minus', '', '', 'Отдалить') +
+      btn('resetView', 'reset', '', '', 'Сбросить вид') +
+      '</div>' +
+      (v.pop
+        ? popover()
+        : '<div class="hint">' +
+          icon('move') +
+          (v.mode === 'lattice'
+            ? v.editing
+              ? 'Выберите атом или пустой узел'
+              : 'Вращайте модель · Нажмите на атом'
+            : 'Вращайте камень, чтобы увидеть игру света') +
+          '</div>')
 }
-const questions=[
-['Что отличает лабораторный алмаз от природного?',['Химическая формула','Условия роста','Всегда меньшая твёрдость'],1,'Оба состоят из углерода с одинаковой кристаллической структурой.'],
-['Какая пара относится к корунду?',['Рубин и сапфир','Изумруд и рубин','Аметист и цитрин'],0,'Корунд — оксид алюминия. Аметист и цитрин относятся к кварцу.'],
-['О чём говорит твёрдость 10 по Моосу?',['Камень нельзя расколоть','Камень природный','Он устойчив к царапинам'],2,'Даже алмаз можно расколоть ударом.'],
-['Что такое фианит в роли бриллианта?',['Лабораторный алмаз','Имитация','Обработанный алмаз'],1,'Фианит отличается от алмаза и составом, и структурой.'],
-['В камне видны включения. Где он вырос?',['Точно в природе','Точно в лаборатории','Данных недостаточно'],2,'Включения встречаются в обоих случаях. Для вывода нужно изучить их природу и другие признаки.']]
-function quiz(n,s){
-if(n===questions.length)return modal('Результат — '+s+' из 5','<p>Вы завершили тест. Сравните рубин и сапфир, чтобы увидеть, как один минерал даёт разные камни.</p><div class="tabs"><button onclick="compare(2,3)">Сравнить</button><button onclick="quiz(0,0)">Пройти ещё раз</button></div>')
-let [q,opts,c,why]=questions[n]
-modal('Вопрос '+(n+1)+' из 5','<h3>'+q+'</h3>'+opts.map(o=>'<button class="answer">'+o+'</button>').join(''))
-let buttons=document.querySelectorAll('.answer')
-buttons.forEach((b,j)=>b.onclick=()=>{buttons.forEach(x=>x.disabled=true);b.classList.add('bad');buttons[c].className='answer good';$('article').insertAdjacentHTML('beforeend','<p role="status"><b>'+(c===j?'Верно!':'Правильный ответ — '+opts[c].toLowerCase()+'.')+'</b> '+why+'</p><button class="pill solid" onclick="quiz('+(n+1)+','+(s+Number(c===j))+')">'+(n===4?'Результат':'Далее')+'</button>')})
+function experiment() {
+  const d = experiments[v.id],
+    on = hasColor()
+  return (
+    '<div class="panel experiment"><div class="caption">' +
+    icon('flask') +
+    'Эксперимент</div><h3>' +
+    d[0] +
+    '</h3><p>' +
+    d[1] +
+    '</p><div class="shelf"><div class="plain">' +
+    thumb(v.id) +
+    '</div>' +
+    icon('arrow') +
+    '<div class="tinted ' +
+    (on ? (v.id === 1 ? 'yellow' : '') : 'plain') +
+    '">' +
+    thumb(v.id) +
+    '</div><strong>' +
+    (on ? (v.id === 1 ? 'Жёлтый алмаз' : data[v.id][0]) : nominal[v.id]) +
+    '</strong></div>' +
+    btn('dope', on ? 'minus' : 'plus', d[on ? 2 : 3], 'primary wide') +
+    '</div>'
+  )
 }
+function inspector() {
+  const i = v.id,
+    d = data[i],
+    a = v.model.atoms[v.selected]
+  let html = ''
+  if (v.page === 'changes') html = changePanel(v)
+  else if (v.page === 'growth') html = growthPanel(v)
+  else if (v.mode === 'lattice') {
+    const title =
+      '<div class="sectiontitle"><h3>' +
+      (v.editing ? 'Редактор атомов' : 'Состав решётки') +
+      '</h3><div class="rowstart">' +
+      (v.history.length ? btn('undo', 'undo', '', '', 'Отменить изменение') : '') +
+      (v.editing
+        ? btn('finishEdit', 'close', '', '', 'Закрыть редактор')
+        : btn('science', 'info', '', '', 'О модели')) +
+      '</div></div>'
+    if (v.editing) {
+      html = '<div class="panel editor">' + title
+      if (a) {
+        const neighbors = a.neighbors.filter((q) => q.el)
+        const cand = [a.base, ...(a.base === host[i] ? dopants[i] : [])]
+        html +=
+          '<h3 class="rowstart">' +
+          (a.el ? sphere(a.el) + elements[a.el][0] + ' · ' + a.el : 'Пустой узел') +
+          ' <small>№ ' +
+          (a.idx + 1) +
+          '</small></h3><div class="stats">' +
+          (a.el ? '<small>Атомный номер · ' + elements[a.el][3] + '</small>' : '') +
+          'Соседей в модели · ' +
+          neighbors.length +
+          '<small>' +
+          (neighbors.length
+            ? neighbors.map((q) => q.el + ' ' + distance(q, a).toFixed(2) + ' Å').join(' · ')
+            : 'Нет заполненных соседних узлов') +
+          '</small></div>'
+        const measure = coordination(a, v.pair)
+        if (measure)
+          html +=
+            '<button class="angle" data-action="angle" title="Показать следующий угол"><span>' +
+            measure.x.el +
+            ' – ' +
+            a.el +
+            ' – ' +
+            measure.y.el +
+            '</span> <b>' +
+            measure.angle.toFixed(1).replace('.', ',') +
+            '°</b>' +
+            icon('next') +
+            '</button>'
+        html +=
+          '<p>' +
+          (a.el
+            ? a.el === a.base
+              ? 'Выбран узел основной решётки.'
+              : 'Этот атом занимает место ' + a.base + '.'
+            : 'Это вакансия. Заполните её, чтобы восстановить связи.') +
+          '</p>'
+        const options = cand.filter((x) => x !== a.el)
+        if (options.length)
+          html +=
+            '<small>' +
+            (a.el ? 'Заменить на' : 'Добавить атом') +
+            '</small><div class="choices">' +
+            options
+              .map(
+                (x) =>
+                  '<button class="outline" data-action="set:' +
+                  x +
+                  '">' +
+                  sphere(x) +
+                  elements[x][0] +
+                  '</button>',
+              )
+              .join('') +
+            '</div>'
+        if (a.el) html += btn('remove', 'trash', 'Удалить атом', 'outline danger')
+        html +=
+          '<div class="row">' +
+          btn('prev', null, '← Назад', 'outline') +
+          btn('nextAtom', null, 'Далее →', 'outline') +
+          '</div>'
+      } else {
+        const vacancies = v.model.atoms.filter((q) => !q.el)
+        html +=
+          '<p>Нажмите на шарик в модели, чтобы убрать атом или заменить его примесью. Пустой узел отмечен плюсом.</p><div class="scroll-list">' +
+          vacancies
+            .map((q) => btn('pick:' + q.idx, 'plus', 'Вакансия № ' + (q.idx + 1), 'outline'))
+            .join('') +
+          elementsFor[i]
+            .map(
+              (x) =>
+                v.model.atoms
+                  .filter((q) => q.el === x)
+                  .sort((a, b) => b.neighbors.length - a.neighbors.length)[0],
+            )
+            .filter(Boolean)
+            .map(
+              (q) =>
+                '<button class="outline" data-action="pick:' +
+                q.idx +
+                '">' +
+                sphere(q.el) +
+                'Выбрать ' +
+                elements[q.el][0].toLowerCase() +
+                '</button>',
+            )
+            .join('') +
+          '</div>'
+      }
+      if (dirty()) html += btn('restore', 'reset', 'Исходный состав', 'outline')
+      html += '</div>'
+    } else {
+      html =
+        '<div class="panel">' +
+        title +
+        elementsFor[i]
+          .map((x) => {
+            const num = v.model.atoms.filter((a) => a.el === x).length,
+              hidden = v.hidden.has(x)
+            return (
+              '<div class="element ' +
+              (hidden ? 'dim' : '') +
+              '"><button ' +
+              (!num ? 'disabled' : '') +
+              ' data-action="focus:' +
+              x +
+              '" title="Выделить атомы" ' +
+              (v.focus === x ? 'style="color:var(--a)"' : '') +
+              '>' +
+              sphere(x) +
+              '<strong>' +
+              x +
+              '</strong><span>' +
+              elements[x][0] +
+              '</span><small>' +
+              num +
+              '</small></button>' +
+              btn('hide:' + x, hidden ? 'hide' : 'eye', '', '', hidden ? 'Показать ' + x : 'Скрыть ' + x) +
+              '</div>'
+            )
+          })
+          .join('') +
+        btn('edit', 'edit', 'Редактор атомов', 'outline wide') +
+        '</div>'
+    }
+    html += experiment()
+  } else if (v.mode === 'cut') {
+    html =
+      '<div class="panel"><div class="sectiontitle"><h3>' +
+      (v.finish ? 'Огранённый камень' : 'Габитус кристалла') +
+      '</h3>' +
+      btn('science', 'info', '', '', 'О модели') +
+      '</div><p>' +
+      (v.finish
+        ? d[9]
+        : [
+            'Шестигранная призма берилла',
+            'Октаэдр алмаза',
+            'Бочонковидный кристалл корунда',
+            'Бочонковидный кристалл корунда',
+            'Призма кварца с пирамидальной головкой',
+            'Призма кварца с пирамидальной головкой',
+          ][i] + '. Природная форма зависит от условий роста.') +
+      '</p><div class="row n"><small>Показатель преломления</small><strong>≈ ' +
+      indices[i] +
+      '</strong></div><label>Сила окраски<input data-opt="thickness" type="range" min=".12" max="2.4" step=".02" value="' +
+      v.thickness +
+      '"></label>' +
+      btn('finish', 'cut', v.finish ? 'До огранки' : 'Показать огранку', 'outline wide') +
+      '</div>' +
+      experiment()
+  } else {
+    html =
+      '<div class="panel"><div class="sectiontitle"><h3>Спектр пропускания</h3>' +
+      btn('science', 'info', '', '', 'О модели') +
+      '</div><p>Выберите длину волны. Чем выше кривая, тем больше света проходит сквозь образец.</p><div class="row n">Длина волны <b id="wave">' +
+      v.wavelength +
+      ' нм</b></div><input class="rainbow" data-opt="wavelength" aria-label="Длина волны" type="range" min="400" max="700" step="1" value="' +
+      v.wavelength +
+      '"><label>Толщина образца<input data-opt="thickness" type="range" min=".12" max="2.4" step=".02" value="' +
+      v.thickness +
+      '"></label><small>Условные кривые для качественного сравнения.</small></div>' +
+      experiment()
+  }
+  tools.innerHTML = html
+}
+function render() {
+  controls()
+  inspector()
+  dock()
+  invalidate()
+}
+let raf = 0,
+  prev = 0
+function invalidate() {
+  if (!raf) raf = requestAnimationFrame(frame)
+}
+function frame(now) {
+  raf = 0
+  const w = stage.clientWidth,
+    h = stage.clientHeight
+  const ctx = setup(scene, w, h)
+  const dt = clamp(now - prev, 0, 135)
+  prev = now
+  const growth = v.page === 'growth'
+  if (v.spin && !growth) {
+    v.yaw += dt * 0.00035
+    v.projection = 'free'
+  }
+  if (v.page === 'changes') drawExperiment(ctx, v, w, h, dt, now)
+  else if (growth) drawGrowth(ctx, v, w, h, dt)
+  else if (v.mode === 'lattice') drawLattice(ctx, v, w, h, now)
+  else if (v.mode === 'cut') drawCut(ctx, v, w, h, hasColor(), now)
+  else drawSpectrum(ctx, v, w, h, hasColor())
+  if (
+    v.spin ||
+    v.playing ||
+    (v.page === 'changes' && v.demo.playing) ||
+    (v.page === 'lab' && v.mode === 'lattice' && (now - v.since < 880 || now - v.changed < 740))
+  )
+    invalidate()
+}
+new ResizeObserver(invalidate).observe(stage)
+function save() {
+  v.history.push(v.model.atoms.map((a) => a.el))
+  if (v.history.length > 100) v.history.shift()
+}
+function setAtom(a, el) {
+  if (a.el === el) return
+  a.el = el
+  a.start = v.changed = performance.now()
+  v.hidden.delete(el)
+  v.focus = ''
+}
+function applyList(list) {
+  v.model.atoms.forEach((a, j) => setAtom(a, list[j]))
+}
+function dope() {
+  save()
+  const active = hasColor(),
+    i = v.id
+  if (active) {
+    for (const a of v.model.atoms) if (a.el && a.el !== a.base) setAtom(a, a.base)
+  } else {
+    v.model.impuritySites.forEach((a, j) => setAtom(a, dopants[i][j]))
+  }
+  v.selected = -1
+  v.depth = 1
+  v.focus = ''
+  v.over = -1
+  v.hidden.clear()
+  render()
+}
+function selectAtom(j) {
+  if ($('main').classList.contains('expanded')) $('main').classList.remove('expanded')
+  v.selected = j
+  v.pair = 0
+  v.focus = ''
+  v.editing = true
+  v.spin = false
+  v.pop = ''
+  if (j >= 0) {
+    v.hidden.delete(v.model.atoms[j].el)
+    v.depth = 1
+  }
+  render()
+  if (isMobile()) tools.firstElementChild.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+}
+function doAction(raw) {
+  const [s, arg] = raw.split(':'),
+    n = Number(arg)
+  const list = v.model.atoms
+  if (['guide', 'help', 'science', 'quiz', 'compare', 'diagnose'].includes(s)) {
+    if (v.demo) v.demo.playing = false
+    v.playing = false
+    v.spin = false
+    dock()
+  }
+  if (dialogAction(raw, v)) return
+  switch (s) {
+    case 'select':
+      choose(n)
+      return
+    case 'home':
+      v.page = 'lab'
+      v.mode = 'lattice'
+      choose(0)
+      return
+    case 'route':
+      choose([0, 1, 2, 4][n])
+      if (isMobile()) stage.scrollIntoView({ block: 'start' })
+      return
+    case 'changes':
+      v.page = s
+      v.playing = false
+      v.spin = false
+      startChange(v)
+      v.demo.playing = autoplay()
+      break
+    case 'animate':
+      if (v.demo.t === 1) v.demo.t = 0
+      v.demo.playing = !v.demo.playing
+      dock()
+      invalidate()
+      return
+    case 'replay':
+    case 'jump':
+      v.demo.t = s === 'jump' ? n / 2 : 0
+      v.demo.playing = false
+      dock()
+      invalidate()
+      return
+    case 'lab':
+    case 'growth':
+      v.page = s
+      v.playing = s === 'growth' && v.growth === 0 && autoplay()
+      v.spin = false
+      v.pop = ''
+      break
+    case 'guide':
+    case 'help':
+    case 'science':
+    case 'quiz':
+    case 'compare':
+      openDialog(s, v)
+      return
+    case 'mode':
+      v.mode = arg
+      viewDefault()
+      v.selected = -1
+      v.editing = false
+      break
+    case 'expand':
+      $('main').classList.toggle('expanded')
+      break
+    case 'spin':
+      v.spin = !v.spin
+      v.pop = ''
+      dock()
+      invalidate()
+      return
+    case 'in':
+    case 'out':
+      v.zoom = clamp(v.zoom * (s === 'in' ? 1.2 : 1 / 1.2), 0.42, 3.5)
+      invalidate()
+      return
+    case 'resetView':
+      viewDefault()
+      break
+    case 'proj':
+    case 'layers':
+    case 'look':
+      v.pop = v.pop === s ? '' : s
+      dock()
+      return
+    case 'dismiss':
+      v.pop = ''
+      dock()
+      return
+    case 'view':
+      v.spin = false
+      v.projection = arg
+      v.pitch = [0.37, Math.PI / 2, 0, 0][n]
+      v.yaw = [0.43, 0, 0, Math.PI / 2][n]
+      v.orth = n !== 0
+      if (!v.orth) v.scaleBar = false
+      v.pop = ''
+      break
+    case 'focus':
+      v.focus = arg === v.focus ? '' : arg
+      v.hidden.delete(arg)
+      v.selected = -1
+      break
+    case 'hide':
+      if (v.hidden.has(arg)) v.hidden.delete(arg)
+      else v.hidden.add(arg)
+      v.focus = ''
+      break
+    case 'edit':
+      selectAtom(-1)
+      return
+    case 'finishEdit':
+      v.editing = false
+      v.selected = -1
+      break
+    case 'angle':
+      v.pair++
+      v.depth = 1
+      v.hidden.clear()
+      break
+    case 'pick':
+      selectAtom(n)
+      return
+    case 'nextAtom':
+    case 'prev':
+      selectAtom((v.selected + (s === 'prev' ? -1 : 1) + list.length) % list.length)
+      return
+    case 'remove':
+    case 'set':
+      save()
+      setAtom(list[v.selected], arg || null)
+      break
+    case 'restore':
+      save()
+      applyList(v.initial)
+      break
+    case 'undo':
+      if (v.history.length) applyList(v.history.pop())
+      break
+    case 'dope':
+      dope()
+      return
+    case 'finish':
+      v.finish = 1 - v.finish
+      break
+    case 'play':
+      if (v.growth >= 1) v.growth = 0
+      v.playing = !v.playing
+      break
+    case 'restart':
+      v.growth = 0
+      v.playing = false
+      break
+    case 'step':
+      v.playing = false
+      v.growth = n / 3
+      break
+    default:
+      return
+  }
+  render()
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-action]')
+  if (b) doAction(b.dataset.action)
+})
+let endScrub
+document.addEventListener('input', (e) => {
+  const k = e.target.dataset.opt
+  if (!k) return
+  if (k === 'demo' || k === 'thickness') {
+    v.scrub = true
+    clearTimeout(endScrub)
+    endScrub = setTimeout(() => {
+      v.scrub = false
+      invalidate()
+    }, 140)
+  }
+  if (k === 'demo') {
+    v.demo.t = +e.target.value
+    v.demo.playing = false
+    const b = $('#dock [data-action="animate"]')
+    b.innerHTML = icon('play') + '<span>Запуск</span>'
+    invalidate()
+    return
+  }
+  v[k] = e.target.type === 'checkbox' ? e.target.checked : Number(e.target.value)
+  if (k === 'wavelength') $('#wave').textContent = v.wavelength + ' нм'
+  if (k === 'growth') {
+    v.playing = false
+    const b = $('#dock [data-action="play"]')
+    b.title = 'Запустить рост'
+    b.innerHTML = icon('play')
+  }
+  if (k === 'scaleBar' && v.scaleBar) v.orth = true
+  if (k === 'orth' && !v.orth) v.scaleBar = false
+  if (k === 'orth' || k === 'scaleBar') dock()
+  if (k === 'cell') dock()
+  invalidate()
+})
+document.querySelectorAll('i[data-i]').forEach((e) => (e.outerHTML = icon(e.dataset.i)))
+const modelActive = () => v.page === 'lab' && v.mode !== 'light'
+const pointers = new Map()
+function at(e) {
+  const box = scene.getBoundingClientRect(),
+    x = e.clientX - box.left,
+    y = e.clientY - box.top
+  return v.hits?.find((p) => Math.hypot(x - p.x, y - p.y) < Math.max(p.r, 10) + 2)?.a.idx ?? -1
+}
+let drag = 0,
+  pinch = 0
+scene.onpointerdown = (e) => {
+  if (!modelActive()) return
+  scene.setPointerCapture(e.pointerId)
+  pointers.set(e.pointerId, e)
+  v.moving = true
+  if (pointers.size === 1) {
+    drag = 0
+    pinch = 0
+  }
+  if (v.spin) {
+    v.spin = false
+    dock()
+  }
+}
+scene.onpointermove = (e) => {
+  if (!modelActive()) return
+  if (!pointers.has(e.pointerId)) {
+    if (v.mode === 'lattice' && e.pointerType === 'mouse') {
+      const idx = at(e)
+      if (idx !== v.over) {
+        v.over = idx
+        scene.style.cursor = idx >= 0 ? 'pointer' : 'grab'
+        invalidate()
+      }
+    }
+    return
+  }
+  const o = pointers.get(e.pointerId)
+  pointers.set(e.pointerId, e)
+  v.moving = true
+  if (pointers.size > 1) {
+    const [a, b] = pointers.values(),
+      dst = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)
+    if (pinch) v.zoom = clamp((v.zoom * dst) / pinch, 0.42, 3.5)
+    pinch = dst
+    drag = 200
+  } else {
+    const dx = e.clientX - o.clientX,
+      dy = e.clientY - o.clientY
+    drag += Math.hypot(dx, dy)
+    if (drag > 4) {
+      v.yaw -= dx * 0.009
+      v.pitch = clamp(v.pitch + dy * 0.009, -Math.PI / 2, Math.PI / 2)
+      v.projection = 'free'
+      v.over = -1
+    }
+  }
+  invalidate()
+}
+scene.onpointerleave = () => {
+  v.over = -1
+  invalidate()
+}
+scene.onpointercancel = (e) => {
+  pointers.delete(e.pointerId)
+  v.moving = false
+  invalidate()
+}
+scene.onpointerup = (e) => {
+  v.moving = false
+  invalidate()
+  if (!pointers.delete(e.pointerId) || drag > 4) return
+  if (v.pop) {
+    v.pop = ''
+    dock()
+    return
+  }
+  const a = at(e)
+  if (v.mode === 'lattice' && a >= 0) selectAtom(a)
+  else if (v.editing) doAction('finishEdit')
+  else if (v.focus) {
+    v.focus = ''
+    inspector()
+    invalidate()
+  }
+}
+scene.onwheel = (e) => {
+  if (!modelActive()) return
+  e.preventDefault()
+  v.zoom = clamp(v.zoom * Math.exp(-e.deltaY * 0.0012), 0.42, 3.5)
+  invalidate()
+}
+scene.onkeydown = (e) => {
+  if (!modelActive()) return
+  if (e.key === '+' || e.key === '-') doAction(e.key === '+' ? 'in' : 'out')
+  if (e.key.startsWith('Arrow')) {
+    e.preventDefault()
+    v.yaw += e.key === 'ArrowRight' ? 0.15 : e.key === 'ArrowLeft' ? -0.15 : 0
+    v.pitch = clamp(
+      v.pitch + (e.key === 'ArrowUp' ? 0.15 : e.key === 'ArrowDown' ? -0.15 : 0),
+      -Math.PI / 2,
+      Math.PI / 2,
+    )
+    invalidate()
+  }
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || $('dialog').open) return
+  if (v.pop) doAction('dismiss')
+  else if ($('main').classList.contains('expanded')) doAction('expand')
+  else if (v.editing) doAction('finishEdit')
+})
+scene.addEventListener('pointerdown', (e) => {
+  if (v.page !== 'lab' || v.mode !== 'light') return
+  const box = scene.getBoundingClientRect()
+  if (e.clientY - box.top < box.height * 0.51) return
+  scene.setPointerCapture(e.pointerId)
+  setWavelength(e)
+})
+scene.addEventListener('pointermove', (e) => {
+  if (v.page === 'lab' && v.mode === 'light' && scene.hasPointerCapture(e.pointerId)) setWavelength(e)
+})
+function setWavelength(e) {
+  const box = scene.getBoundingClientRect()
+  v.wavelength = Math.round(400 + 300 * clamp(((e.clientX - box.left) / box.width - 0.11) / 0.78, 0, 1))
+  $('[data-opt="wavelength"]').value = v.wavelength
+  $('#wave').textContent = v.wavelength + ' нм'
+  invalidate()
+}
+choose(0)

@@ -1,12 +1,63 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Грани — атлас драгоценных камней</title>
-<style>
-*{box-sizing:border-box}body{margin:0;color:#112e2a;font:16px Arial,sans-serif;--green:#006b55}button,select{font:inherit;color:inherit;cursor:pointer;background:none;border:none;padding:0}button:hover{color:var(--green)}button:focus-visible,select:focus-visible{outline:3px solid #ce953e}svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}.wrap{width:min(88%,1270px);margin:auto}header,.row,nav,.pill,.round,.brand,.stats,.label{display:flex;align-items:center}header,.row{justify-content:space-between}header{height:84px}.brand{font:bold 34px Georgia;letter-spacing:-1.5px;gap:10px}.brand svg{width:40px;height:44px;color:var(--green);stroke-width:1.25}nav{gap:40px;height:100%}nav button{height:100%;position:relative;font-size:15px}nav button:first-child{color:var(--green);font-weight:600;border-bottom:3px solid}.pill,.round{justify-content:center;gap:11px;border:1px solid #b6cfc9;border-radius:40px;height:44px;padding:0 20px;font-size:15px;font-weight:500;color:#005c49}.pill:hover,.round:hover{background:#e3f4ee}.solid{background:var(--green);color:white;height:54px;padding:0 26px;font-size:16px;gap:20px;border:0}.solid:hover{background:#004c3d;color:white}.hero{overflow:hidden;background:radial-gradient(ellipse at 77% 89%,#c6e6dc,transparent 41%),linear-gradient(108deg,#f6faf8,#ebf6f2 55%,#def1ec);border-block:1px solid #e4ede9}.inner{display:grid;grid-template-columns:49% 51%;align-items:center;min-height:clamp(510px,41vw,605px);padding:46px 0}.label{color:var(--green);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:2.1px;gap:13px}.label:before{content:'';width:36px;height:1px;background:currentColor}h1,h2,h3{font:normal 38px Georgia;margin:0;letter-spacing:-1.2px}h1{font-size:clamp(76px,7.4vw,108px);letter-spacing:-4px;margin:17px 0 12px}p{color:#445c58;line-height:1.55;margin:12px 0 22px}#desc{font-size:19px;max-width:490px;min-height:3.1em}.stats{margin:32px 0 36px;gap:24px}.stat{display:grid;grid-template-columns:auto auto;align-items:center;gap:6px 11px;font-size:18px}.stat+ .stat{border-left:1px solid #c8dbd5;padding-left:23px}.stat svg{grid-row:span 2;width:27px;height:27px;color:var(--green);stroke-width:1.4}small{color:#566e69;font-size:13px}.stage{width:min(36vw,516px);aspect-ratio:1;position:relative;justify-self:center;display:grid;place-items:center}.orbit,.orbit:after,.orbit:before{position:absolute;inset:0;border:1px solid #36897535;border-radius:50%;content:''}.orbit:after{inset:-9%;border-color:#3689751e}.orbit:before{inset:5%;border-style:dashed}.stage img{width:90%;mix-blend-mode:multiply}.spot{position:absolute;width:34px;height:34px;border:1px solid white;border-radius:50%;color:white;background:#08483966;box-shadow:0 0 0 6px #ffffff40;display:grid;place-items:center;transition:.2s}.spot:hover{background:white;transform:scale(1.12)}.spot svg{width:18px}.round{padding:0;width:43px;height:43px;background:#ffffffb0}.expand{position:absolute;right:-8%;bottom:1%;border:0;width:48px;height:48px;box-shadow:0 3px 14px #1446390c}.collection{padding:38px 0 55px}.controls{display:flex;gap:10px}#cards{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:25px}.card{background:#f8f9f9;border:1px solid #e6ecea;border-radius:18px;padding:17px 0 21px;font:22px Georgia;position:relative}.card img{display:block;width:58%;margin:0 auto 12px;mix-blend-mode:multiply;transition:.25s}.card:hover img{transform:translateY(-5px)}.card.active{background:#eef8f4;border-color:#00785e;box-shadow:inset 0 0 0 .5px #00785e}.active span{position:absolute;right:11px;top:11px;border-radius:50%;background:var(--green);color:white;width:21px;height:21px;display:grid;place-items:center}.active svg{width:14px}dialog{border:0;border-radius:23px;padding:34px;width:min(650px,94vw);color:inherit;max-height:90dvh}dialog::backdrop{background:#09231f82;backdrop-filter:blur(5px)}dialog h2{font-size:33px;margin:0 45px 22px 0}dialog h3{font-size:25px;margin-top:20px}#close{position:absolute;top:22px;right:20px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tabs button,select,.answer{padding:11px 14px;border:1px solid #ceded9;border-radius:13px;font-size:15px}.chosen,.answer.good{background:#dff4eb;color:#00624e}.answer{display:block;width:100%;text-align:left;margin:10px 0}.answer.bad{background:#ffe9e4}.answer:disabled{cursor:default}table{width:100%;border-collapse:collapse;text-align:center;table-layout:fixed}td{overflow-wrap:anywhere;padding:12px 0;border-bottom:1px solid #dae6e2}td:first-child{text-align:left;color:#55706a}table img{width:80%}select{max-width:100%}.detail{max-width:100%;display:block;margin:auto}.mini{width:120px;float:right;margin:0 0 12px 12px}a{color:var(--green)}
-@media(max-width:1100px){.stat svg{display:none}.stat{grid-template-columns:auto}.stats{gap:16px}.stat+.stat{padding-left:16px}nav{gap:19px}#cards{gap:10px}.card{font-size:19px}}
-@media(max-width:850px){header{flex-wrap:wrap;height:112px;padding-top:10px}nav{order:3;width:100%;height:46px;justify-content:space-between;gap:2px}nav button{font-size:14px}.inner{grid-template-columns:1fr;padding:26px 0 30px}.stage{grid-row:1;width:min(64vw,320px);margin-bottom:30px}.expand{right:-15%}.wrap{width:90%}h1{font-size:64px;letter-spacing:-2px;margin:10px 0}#desc{font-size:17px;min-height:0}.stats{margin:21px 0 25px;justify-content:space-between}.stat{font-size:16px}.solid{height:48px}#cards{grid-template-columns:repeat(3,1fr)}.brand{font-size:28px}.brand svg{width:33px}.collection{padding-top:25px}h2{font-size:29px}.round{width:36px;height:36px}.spot{width:27px;height:27px}.label{font-size:10px}.card{font-size:17px}.active span{width:16px;height:16px;right:5px;top:5px}dialog{padding:24px 16px}table,select{font-size:13px}select{padding:9px 1px}}
-@media(max-width:420px){nav button{font-size:12px}.stats{gap:7px}.stat+.stat{padding-left:9px}small{font-size:12px}h2{font-size:25px}.controls{gap:4px}.card{font-size:15px}}
-</style>
-<header class="wrap"><button class="brand" onclick="show(0)"><svg viewBox="0 0 40 44"><path d="M20 1 38 12V32L20 43 2 32V12Z M2 12l18 31 18-31H2L20 1l-9 11 9 31 9-31-9-11M2 32l9-20h18l9 20M20 43V12"/></svg>Грани</button><nav><button onclick="dialogBox.close();document.querySelector('.collection').scrollIntoView({behavior:'smooth'})">Атлас камней</button><button onclick="originInfo()">Происхождение</button><button onclick="compare()">Сравнение</button></nav><button class="pill" onclick="quiz(0,0)"><i data-icon="cap"></i>Пройти тест</button></header>
-<main><section class="hero"><div class="wrap inner"><div><div class="label">Интерактивный атлас</div><h1></h1><p id="desc"></p><div class="stats"></div><button class="pill solid" onclick="study()">Изучить камень <i data-icon="right"></i></button></div><div class="stage"><div class="orbit"></div><img id="stone"><button class="round expand" aria-label="Увеличить камень" onclick="zoom()"><i data-icon="zoom"></i></button></div></div></section>
-<section class="wrap collection"><div class="row"><h2>Коллекция камней</h2><div class="controls"><button class="round" aria-label="Предыдущий камень" onclick="show((idx+5)%6)"><i data-icon="left"></i></button><button class="round" aria-label="Следующий камень" onclick="show((idx+1)%6)"><i data-icon="right"></i></button></div></div><div id="cards"></div></section></main>
-<dialog aria-labelledby="title"><button class="round" id="close" aria-label="Закрыть" onclick="dialogBox.close()"><i data-icon="close"></i></button><article></article></dialog>
-<script src="app.js"></script></html>
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#080f19" />
+    <title>Грани · 3D-лаборатория драгоценных камней</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" href="mark.svg" />
+  </head>
+  <body>
+    <header>
+      <button class="brand" data-action="home"><img src="mark.svg" alt="" />Грани</button>
+      <nav aria-label="Разделы"></nav>
+      <button class="manual" aria-label="Как управлять" data-action="help">
+        <i data-i="help"></i> <span>Как управлять</span>
+      </button>
+    </header>
+    <main>
+      <aside>
+        <div class="caption">Коллекция <span>06</span></div>
+        <div id="collection"></div>
+        <button class="reference" data-action="guide">
+          <i data-i="book"></i> Справочник <i data-i="arrow"></i>
+        </button>
+      </aside>
+      <section id="stage" aria-label="Интерактивная модель">
+        <div class="starfield"></div>
+        <div class="top">
+          <div id="heading"></div>
+          <button
+            class="square"
+            data-action="expand"
+            title="Развернуть модель"
+            aria-label="Развернуть модель"
+          >
+            <i data-i="expand"></i>
+          </button>
+        </div>
+        <div id="modes" class="seg"></div>
+        <div id="viewport">
+          <canvas
+            id="scene"
+            tabindex="0"
+            aria-label="Трёхмерная модель. Стрелки вращают, плюс и минус меняют масштаб."
+          ></canvas>
+          <canvas id="jewel"></canvas>
+        </div>
+        <div id="floating"></div>
+        <div id="dock"></div>
+      </section>
+      <section id="tools" aria-label="Инструменты"></section>
+    </main>
+    <dialog aria-labelledby="modalTitle">
+      <div class="dialog-head">
+        <h2 id="modalTitle"></h2>
+        <button class="square" data-action="close" aria-label="Закрыть"><i data-i="close"></i></button>
+      </div>
+      <article></article>
+    </dialog>
+    <script type="module" src="./app.js?v=2"></script>
+  </body>
+</html>
